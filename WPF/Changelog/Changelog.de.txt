@@ -2,6 +2,7 @@
  - Ryzen 7000: Die Spannungen VDDG CCD und VDDG IOD werden jetzt angezeigt
  - Neues Fenster Hilfe > Gesendete Debug-Berichte listet die gesendeten Berichte (ID und Datum) auf, öffnet sie und löscht ihre lokalen Kopien
  - SuperIO: weitere Mainboards zur Liste der unterstützten hinzugefügt
+ - Die Messung des Speicher-BCLK über InpOut ist jetzt standardmäßig aus (auf manchen Systemen konnte sie einen Bluescreen auslösen); sie lässt sich unter Optionen > Treiber einschalten
 
 # v143.791 Dec 8, 2026
  - Die inpoutx64-Diagnosemeldungen wurden aktualisiert und gewichten Sicherheit höher als die Lauffähigkeit des Treibers (bitte beachten: Sie sind maschinell erzeugt und übersetzt und möglicherweise nicht korrekt)

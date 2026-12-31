@@ -433,6 +433,8 @@ namespace ZenTimings.Settings
         public bool LoadInpOutDriver { get; set; } = true;
         /// <summary>Show the error at startup when the inpoutx64 driver can't be loaded (e.g. blocked by the system). Not applicable when <see cref="LoadInpOutDriver"/> is off.</summary>
         public bool ShowInpOutDriverError { get; set; } = true;
+        /// <summary>Measure the memory BCLK (<see cref="ZenStates.Core.CoreOptions.MeasureMemoryBclk"/>). Needs the InpOut driver and maps the PCI configuration space directly, which can bugcheck systems with Secure PCI, so it is off by default. Applies on restart.</summary>
+        public bool MeasureMemoryBclk { get; set; } = false;
         public double WindowLeft { get; set; } = -1;
         public double WindowTop { get; set; } = -1;
         public double SysInfoWindowLeft { get; set; } = -1;

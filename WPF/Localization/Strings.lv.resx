@@ -2032,6 +2032,17 @@ Izlaiž.</value>
   <data name="LoadInpOutDriver" xml:space="preserve">
     <value>Ielādēt InpOut draiveri</value>
   </data>
+  <data name="MeasureMemoryBclk" xml:space="preserve">
+    <value>Mērīt atmiņas BCLK</value>
+  </data>
+  <data name="MeasureMemoryBclkHint" xml:space="preserve">
+    <value>Mēra atmiņas atsauces pulksteni, izmantojot InpOut draiveri, kas tieši kartē PCI konfigurācijas telpu. Sistēmās ar Secure PCI tas var izraisīt zilo ekrānu (0x1EA), tāpēc pēc noklusējuma ir izslēgts. Stājas spēkā pēc restartēšanas.</value>
+  </data>
+  <data name="MeasureMemoryBclkConfirm" xml:space="preserve">
+    <value>Atmiņas BCLK mērīšana tieši kartē PCI konfigurācijas telpu, izmantojot InpOut draiveri. Ja ir ieslēgts Secure PCI, tas var izraisīt zilo ekrānu (apturēšanas kods 0x1EA), kas novērots dažos klēpjdatoros. Ieslēdziet to tikai tad, ja tas ir nepieciešams.
+
+Vai ieslēgt?</value>
+  </data>
   <data name="ShowDriverError" xml:space="preserve">
     <value>Rādīt kļūdu, ja draiveris nav ielādēts</value>
   </data>

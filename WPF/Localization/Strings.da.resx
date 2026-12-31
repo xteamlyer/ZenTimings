@@ -2020,6 +2020,17 @@ Springes over.</value>
   <data name="LoadInpOutDriver" xml:space="preserve">
     <value>Indlæs InpOut-driveren</value>
   </data>
+  <data name="MeasureMemoryBclk" xml:space="preserve">
+    <value>Mål hukommelsens BCLK</value>
+  </data>
+  <data name="MeasureMemoryBclkHint" xml:space="preserve">
+    <value>Måler hukommelsens referenceur via InpOut-driveren, som direkte mapper PCI-konfigurationsområdet. På systemer med Secure PCI kan det give en blå skærm (0x1EA), så det er slået fra som standard. Træder i kraft efter genstart.</value>
+  </data>
+  <data name="MeasureMemoryBclkConfirm" xml:space="preserve">
+    <value>Måling af hukommelsens BCLK mapper PCI-konfigurationsområdet direkte via InpOut-driveren. På systemer med Secure PCI aktiveret kan det give en blå skærm (stopkode 0x1EA), set på nogle bærbare. Slå det kun til, hvis du har brug for det.
+
+Slå det til?</value>
+  </data>
   <data name="ShowDriverError" xml:space="preserve">
     <value>Vis fejl, når driveren ikke er indlæst</value>
   </data>

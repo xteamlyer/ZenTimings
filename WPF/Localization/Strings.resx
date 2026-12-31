@@ -2099,6 +2099,17 @@ Skipping.</value>
   <data name="LoadInpOutDriver" xml:space="preserve">
     <value>Load the InpOut driver</value>
   </data>
+  <data name="MeasureMemoryBclk" xml:space="preserve">
+    <value>Measure memory BCLK</value>
+  </data>
+  <data name="MeasureMemoryBclkHint" xml:space="preserve">
+    <value>Measures the memory reference clock through the InpOut driver, which maps the PCI configuration space directly. On systems with Secure PCI this can cause a blue screen (0x1EA), so it is off by default. Applies on restart.</value>
+  </data>
+  <data name="MeasureMemoryBclkConfirm" xml:space="preserve">
+    <value>Measuring the memory BCLK maps the PCI configuration space directly through the InpOut driver. On systems with Secure PCI enabled this can cause a blue screen (stop code 0x1EA), seen on some laptops. Turn it on only if you need it.
+
+Turn it on?</value>
+  </data>
   <data name="ShowDriverError" xml:space="preserve">
     <value>Show error when the driver is not loaded</value>
   </data>

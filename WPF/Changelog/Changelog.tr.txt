@@ -2,6 +2,7 @@
  - Ryzen 7000: VDDG CCD ve VDDG IOD voltajları artık gösteriliyor
  - Yeni Yardım > Gönderilen hata ayıklama raporları penceresi gönderilen raporları (kimlik ve tarih) listeler, açar ve yerel kopyalarını siler
  - SuperIO: desteklenenler listesine daha fazla anakart eklendi
+ - InpOut üzerinden bellek BCLK ölçümü artık varsayılan olarak kapalı (bazı sistemlerde mavi ekrana neden olabiliyordu); Seçenekler > Sürücü bölümünden açılabilir
 
 # v143.791 Dec 8, 2026
  - inpoutx64 tanılama iletileri, sürücünün çalışmasından çok güvenliği önceleyecek şekilde güncellendi (bunların makine tarafından üretildiğini ve çevrildiğini, doğru olmayabileceğini unutmayın)

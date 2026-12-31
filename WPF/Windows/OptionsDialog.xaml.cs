@@ -27,6 +27,7 @@ namespace ZenTimings.Windows
         private Theme _Theme;
         private readonly bool _AdvancedMode;
         private readonly bool _LoadInpOutDriver;
+        private readonly bool _MeasureMemoryBclk;
         private readonly ImpedanceTableSource _ImpedanceTableSource;
         private readonly int _CornerRadius;
         private readonly MainViewModel _mainViewModel;
@@ -38,6 +39,7 @@ namespace ZenTimings.Windows
             _Theme = appSettings.AppTheme;
             _AdvancedMode = appSettings.AdvancedMode;
             _LoadInpOutDriver = appSettings.LoadInpOutDriver;
+            _MeasureMemoryBclk = appSettings.MeasureMemoryBclk;
             _ImpedanceTableSource = appSettings.ImpedanceTableSrc;
             _CornerRadius = appSettings.CornerRadius;
 
@@ -156,6 +158,7 @@ namespace ZenTimings.Windows
             comboBoxDriverNotification.SelectedIndex = notificationLevelIndex;
             checkBoxLoadInpOutDriver.IsChecked = settings.LoadInpOutDriver;
             checkBoxShowInpOutDriverError.IsChecked = settings.ShowInpOutDriverError;
+            checkBoxMeasureMemoryBclk.IsChecked = settings.MeasureMemoryBclk;
             LoadVoltageSensorSources(settings);
         }
 
@@ -276,6 +279,7 @@ namespace ZenTimings.Windows
             appSettings.AutoUninstallDriverNotificationLevel = comboBoxDriverNotification.SelectedIndex - 1;
             appSettings.LoadInpOutDriver = (bool)checkBoxLoadInpOutDriver.IsChecked;
             appSettings.ShowInpOutDriverError = (bool)checkBoxShowInpOutDriverError.IsChecked;
+            appSettings.MeasureMemoryBclk = (bool)checkBoxMeasureMemoryBclk.IsChecked;
             if (_mainViewModel.IsVoltageSourceSelectionSupported)
             {
                 appSettings.VsocSensorSource = GetSelectedVoltageSensorSource(comboBoxVsocSensorSource, appSettings.VsocSensorSource);
@@ -295,6 +299,22 @@ namespace ZenTimings.Windows
         {
             numericUpDownRefreshInterval.IsEnabled = (bool)checkBoxAutoRefresh.IsChecked;
             msText.IsEnabled = numericUpDownRefreshInterval.IsEnabled;
+        }
+
+        // Click is raised only by the user, not when the saved value is loaded. Turning it on asks first; cancelling leaves it off.
+        private void CheckBoxMeasureMemoryBclk_Click(object sender, RoutedEventArgs e)
+        {
+            if (checkBoxMeasureMemoryBclk.IsChecked != true)
+                return;
+
+            var answer = ZenTimings.Theming.MessageBox.Show(
+                UiText.Get("MeasureMemoryBclkConfirm"),
+                UiText.Get("MeasureMemoryBclk"),
+                ZenTimings.Theming.MessageBoxButton.YesNo,
+                ZenTimings.Theming.MessageBoxImage.Warning);
+
+            if (answer != ZenTimings.Theming.MessageBoxResult.Yes)
+                checkBoxMeasureMemoryBclk.IsChecked = false;
         }
 
         private void CheckBoxAutostart_Click(object sender, RoutedEventArgs e)
@@ -331,6 +351,7 @@ namespace ZenTimings.Windows
                                    _ImpedanceTableSource != appSettings.ImpedanceTableSrc ||
                                    _CornerRadius != appSettings.CornerRadius ||
                                    _LoadInpOutDriver != appSettings.LoadInpOutDriver ||
+                                   _MeasureMemoryBclk != appSettings.MeasureMemoryBclk ||
                                    IsLanguageChange(appSettings.Language);
 
             if (restartRequired)

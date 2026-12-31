@@ -2,6 +2,7 @@
  - Ryzen 7000: VDDG CCD- og VDDG IOD-spenningene vises nå
  - Nytt vindu Hjelp > Sendte feilsøkingsrapporter viser rapportene du har sendt (ID og dato), åpner dem og sletter de lokale kopiene
  - SuperIO: flere hovedkort lagt til i listen over støttede
+ - Måling av minnets BCLK via InpOut er nå slått av som standard (den kunne gi blåskjerm på enkelte systemer); den kan slås på under Innstillinger > Driver
 
 # v143.791 Dec 8, 2026
  - inpoutx64-diagnosemeldingene er oppdatert for å prioritere sikkerhet framfor å få driveren til å fungere (merk at de er maskingenererte og maskinoversatte og kanskje ikke er nøyaktige)

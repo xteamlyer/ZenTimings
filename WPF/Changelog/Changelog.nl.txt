@@ -2,6 +2,7 @@
  - Ryzen 7000: de VDDG CCD- en VDDG IOD-spanningen worden nu getoond
  - Nieuw venster Help > Verzonden foutopsporingsrapporten toont de verzonden rapporten (ID en datum), opent ze en verwijdert hun lokale kopieën
  - SuperIO: meer moederborden toegevoegd aan de lijst met ondersteunde borden
+ - Het meten van de geheugen-BCLK via InpOut staat nu standaard uit (op sommige systemen kon dit een blauw scherm veroorzaken); je zet het aan via Opties > Stuurprogramma
 
 # v143.791 Dec 8, 2026
  - De diagnoseberichten van inpoutx64 zijn bijgewerkt om veiligheid boven het werkend krijgen van het stuurprogramma te stellen (let op: ze zijn machinaal gegenereerd en vertaald en kunnen onnauwkeurig zijn)

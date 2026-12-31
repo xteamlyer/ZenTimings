@@ -219,6 +219,7 @@ namespace ZenTimings
                 // Core initialization does most of the startup work; its stages are shown when
                 // CpuSingleton.VerboseProgress is on (off by default, the splash just says "Core").
                 CpuSingleton.LoadInpOutDriver = settings.LoadInpOutDriver;
+                CpuSingleton.MeasureMemoryBclk = settings.LoadInpOutDriver && settings.MeasureMemoryBclk;
                 CpuSingleton.InitProgress = (stage, detail) => SplashWindow.Loading(UiText.Format("CoreLoading", CoreText.For(stage, detail)));
                 cpu = CpuSingleton.Instance;
                 CpuSingleton.InitProgress = null;

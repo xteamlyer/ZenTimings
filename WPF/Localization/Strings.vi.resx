@@ -2020,6 +2020,17 @@ Bỏ qua.</value>
   <data name="LoadInpOutDriver" xml:space="preserve">
     <value>Tải trình điều khiển InpOut</value>
   </data>
+  <data name="MeasureMemoryBclk" xml:space="preserve">
+    <value>Đo BCLK bộ nhớ</value>
+  </data>
+  <data name="MeasureMemoryBclkHint" xml:space="preserve">
+    <value>Đo xung nhịp tham chiếu của bộ nhớ qua trình điều khiển InpOut, trình này ánh xạ trực tiếp không gian cấu hình PCI. Trên hệ thống có Secure PCI, việc này có thể gây màn hình xanh (0x1EA) nên mặc định được tắt. Áp dụng sau khi khởi động lại.</value>
+  </data>
+  <data name="MeasureMemoryBclkConfirm" xml:space="preserve">
+    <value>Việc đo BCLK bộ nhớ ánh xạ trực tiếp không gian cấu hình PCI qua trình điều khiển InpOut. Khi Secure PCI được bật, việc này có thể gây màn hình xanh (mã dừng 0x1EA), đã gặp trên một số laptop. Chỉ bật khi bạn cần.
+
+Bật không?</value>
+  </data>
   <data name="ShowDriverError" xml:space="preserve">
     <value>Hiển thị lỗi khi driver chưa được tải</value>
   </data>

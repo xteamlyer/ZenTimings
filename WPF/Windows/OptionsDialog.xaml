@@ -536,6 +536,7 @@
                             <RowDefinition Height="auto" />
                             <RowDefinition Height="auto" />
                             <RowDefinition Height="auto" />
+                            <RowDefinition Height="auto" />
                         </Grid.RowDefinitions>
 
                         <ToggleButton
@@ -556,22 +557,33 @@
                             Style="{StaticResource SettingToggle}" />
 
                         <ToggleButton
-                            x:Name="checkBoxAutoUninstallDriver"
+                            x:Name="checkBoxMeasureMemoryBclk"
+                            Click="CheckBoxMeasureMemoryBclk_Click"
                             Grid.Row="2"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="3"
+                            Content="{loc:Text MeasureMemoryBclk}"
+                            IsEnabled="{Binding IsChecked, ElementName=checkBoxLoadInpOutDriver}"
+                            Style="{StaticResource SettingToggle}"
+                            ToolTip="{loc:Text MeasureMemoryBclkHint}" />
+
+                        <ToggleButton
+                            x:Name="checkBoxAutoUninstallDriver"
+                            Grid.Row="3"
                             Grid.Column="0"
                             Grid.ColumnSpan="3"
                             Content="{loc:Text UninstallInpOutOnExit}"
                             Style="{StaticResource SettingToggle}" />
 
                         <TextBlock
-                            Grid.Row="3"
+                            Grid.Row="4"
                             Grid.Column="0"
                             Style="{StaticResource SettingLabel}"
                             Text="{loc:Text UninstallNotifications}" />
 
                         <ComboBox
                             x:Name="comboBoxDriverNotification"
-                            Grid.Row="3"
+                            Grid.Row="4"
                             Grid.Column="1"
                             Grid.ColumnSpan="2"
                             IsEnabled="{Binding IsChecked, ElementName=checkBoxAutoUninstallDriver}"

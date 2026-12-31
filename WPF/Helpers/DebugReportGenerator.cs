@@ -708,6 +708,28 @@ namespace ZenTimings.Helpers
             }
 
             AddLine();
+            // Log only. Raw dwords of the data fabric config registers as seen over SMN (PawnIO read only, no InpOut):
+            // function 0 and 1 vendor/device IDs at 0x1C000 and 0x1C400 (0x1022 in the low half if the range is mapped),
+            // and the enabled-core register at 0x1C700 (function 1, offset 0x300). Read on every CPU to see which
+            // families have it; the core map uses it only on the APUs listed in Cpu.cs.
+            AddHeading("SMN: Data fabric config");
+            try
+            {
+                uint[] addresses = { 0x0001C000, 0x0001C400, 0x0001C700 };
+                foreach (uint address in addresses)
+                {
+                    uint data = 0;
+                    AddLine(cpu.ReadDwordEx(address, ref data)
+                        ? $"0x{address:X8}: 0x{data:X8}"
+                        : $"0x{address:X8}: <FAILED>");
+                }
+            }
+            catch
+            {
+                AddLine("<FAILED>");
+            }
+
+            AddLine();
             AddReport(() => Mmio.Instance != null ? Mmio.Instance.GetReport() : Mmio.GetUnavailableReport());
             AddLine();
             AddReport(() => cpu.bclk?.GetMeasurementReport() ?? string.Empty);
@@ -751,6 +773,10 @@ namespace ZenTimings.Helpers
 
             if (!string.IsNullOrEmpty(t.fuseNote))
                 sb.AppendLine($"{"Note:",-19}{t.fuseNote}");
+
+            if (t.dfId0 != 0 || t.dfId1 != 0 || t.dfCoreMask != 0)
+                sb.AppendLine($"{"Data fabric:",-19}IDs 0x{t.dfId0:X8}, 0x{t.dfId1:X8}, enabled-core register 0x{t.dfCoreMask:X8}");
+            sb.AppendLine($"{"Core map:",-19}{(t.coreMapSource ?? "none")}");
 
             return sb.ToString().TrimEnd();
         }
